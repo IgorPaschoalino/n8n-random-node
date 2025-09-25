@@ -1,0 +1,35 @@
+{
+    "name": "n8n-nodes-random",
+    "version": "1.0.0",
+    "description": "n8n custom node - Random true RNG via random.org",
+    "main": "dist/index.js",
+    "scripts": {
+        "build": "tsc -p tsconfig.json && node copy-files.js",
+        "clean": "rm -rf dist"
+    },
+    "keywords": [
+        "n8n-node",
+        "n8n-community-node-package"
+    ],
+    "author": "Igor Paschoalino",
+    "license": "MIT",
+    "devDependencies": {
+        "@types/node": "^20.0.0",
+        "@types/request": "^2.48.13",
+        "typescript": "^5.9.2"
+    },
+    "n8n": {
+        "n8nNodesApiVersion": 1,
+        "nodes": [
+            "dist/nodes/Random/Random.node.js"
+        ],
+        "credentials": [
+            "dist/credentials/RandomApi.credentials.js"
+        ]
+    },
+    "dependencies": {
+        "n8n-core": "^1.112.1",
+        "n8n-workflow": "^1.110.0",
+        "request": "^2.88.2"
+    }
+}
